@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gonzalo Díaz Amor · LLM Evaluation & AI Engineering</title>
+<meta name="description" content="Data Scientist & AI Engineer. I evaluate LLM systems the way a clinical study is run: criteria fixed in advance, confidence intervals, honest reporting of what fails.">
+<meta property="og:title" content="Gonzalo Díaz Amor · LLM Evaluation & AI Engineering">
+<meta property="og:description" content="Proving AI systems work, with clinical-trial rigor.">
+<meta property="og:image" content="https://gondiam.github.io/Gonzalo_Portfolio/images/right_sizing_forest.png">
+<style>
+  :root {
+    --navy: #0b1f3a; --navy-2: #13305a; --ink: #1b2430; --muted: #5a6573;
+    --line: #e3e8ef; --bg: #f5f7fa; --card: #fff; --link: #1a5fb4;
+    --chip-bg: #e8f1fc; --chip-ink: #1a4f8f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--link); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid #7fb2f0; outline-offset: 2px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; padding: 72px 0 56px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: #9fc3f2; margin: 0 0 12px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+  .tagline { font-size: clamp(19px, 2.4vw, 24px); color: #dce8f8; margin: 0 0 20px; max-width: 760px; }
+  .intro { color: #c3d3e8; max-width: 720px; margin: 0 0 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
+  header .chips li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  header .btn { background: #fff; color: var(--navy); }
+  header .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.45); }
+
+  main.wrap { padding-top: 56px; padding-bottom: 24px; }
+  h2 { font-size: 28px; letter-spacing: -.01em; margin: 0 0 6px; }
+  .section-lead { color: var(--muted); margin: 0 0 28px; }
+  section + section { margin-top: 64px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(11,31,58,.08); }
+  .card img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+  .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .repo { font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin: 0 0 8px; }
+  h3 { font-size: 21px; line-height: 1.3; margin: 0 0 10px; }
+  .answer { font-weight: 600; margin: 0 0 10px; }
+  .how { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .card .chips { margin: 0 0 18px; }
+  .card .chips li { background: var(--chip-bg); color: var(--chip-ink); padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .card .actions { margin-top: auto; }
+  .card .btn { background: var(--navy); color: #fff; padding: 7px 14px; font-size: 14px; }
+  .card .btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--line); }
+
+  .older { list-style: none; padding: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .older li { padding: 14px 24px; border-top: 1px solid var(--line); }
+  .older li:first-child { border-top: 0; }
+  .older a { font-weight: 600; text-decoration: none; }
+  .older span { color: var(--muted); }
+
+  footer { color: var(--muted); font-size: 14px; padding: 40px 0 56px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Data Scientist &amp; AI Engineer · 6 years in pharma &amp; healthtech</p>
+    <h1>Gonzalo Díaz Amor</h1>
+    <p class="tagline">LLM evaluation and AI engineering for healthcare. Proving AI systems work, with clinical-trial rigor.</p>
+    <p class="intro">I'm a statistician by training. I build and evaluate LLM systems (RAG pipelines, AI agents, LLM-as-a-Judge) the way a clinical study is run, with success criteria fixed in advance, confidence intervals and honest reporting of what fails.</p>
+    <ul class="chips" aria-label="Focus areas">
+      <li>LLM-as-a-Judge</li><li>RAG</li><li>AI Agents</li><li>Fine-tuning</li><li>Causal ML</li><li>Remote · EU</li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="https://github.com/gondiam/cv/raw/main/output/CV_Gonzalo_DiazAmor_EN.pdf">Download CV</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/gdiazamor/">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/gondiam">GitHub</a>
+      <a class="btn ghost" href="mailto:gdiazamor.ds@gmail.com">Email</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="featured">
+    <h2 id="featured">Featured projects</h2>
+    <p class="section-lead">Each one asks a question a team shipping LLMs actually has, and answers it with the analysis fixed before the data came in.</p>
+    <div class="grid">
+
+      <article class="card">
+        <img src="images/judge_kappa.png" alt="Kappa with 95% confidence intervals. Human vs human 0.50, GPT-4 vs humans 0.51, the same data in another label order 0.38." loading="lazy">
+        <div class="card-body">
+          <p class="repo">llm-judge-stats</p>
+          <h3>Can this LLM judge be trusted?</h3>
+          <p class="answer">On MT-Bench, GPT-4 agrees with people about as well as people agree with each other. Lay the same labels out differently and the score drops by a quarter.</p>
+          <p class="how">An open-source Python package with kappa, ICC, bootstrap CIs, sample-size planning and position-bias checks, applied to 1,814 MT-Bench human judgments.</p>
+          <ul class="chips"><li>Python package</li><li>PyPI</li><li>LLM-as-a-Judge</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/gondiam/llm-judge-stats">Code</a>
+            <a class="btn ghost" href="https://pypi.org/project/llm-judge-stats/">PyPI</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/sft_dpo_accuracy.png" alt="Accuracy by training stage. PubMedQA 38.6%, 71.7% and 70.7%. MMLU 64.2%, 57.2% and 56.6%." loading="lazy">
+        <div class="card-body">
+          <p class="repo">sft-dpo-eval</p>
+          <h3>Did each training stage beat the noise?</h3>
+          <p class="answer">SFT was worth it (+33 points). DPO was not (−1 point), and the general-knowledge score (MMLU) fell 7 points along the way.</p>
+          <p class="how">Qwen3-1.7B fine-tuned with SFT and then DPO (LoRA, TRL) on PubMedQA across 3 seeds, with the analysis committed before any training run.</p>
+          <ul class="chips"><li>Preregistered</li><li>Fine-tuning</li><li>Null result</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/gondiam/sft-dpo-eval">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/right_sizing_forest.png" alt="Forest plot of accuracy differences on MedQA with 95% confidence intervals against their non-inferiority margins." loading="lazy">
+        <div class="card-body">
+          <p class="repo">right-sizing-noninferiority</p>
+          <h3>Can you switch to the cheaper model?</h3>
+          <p class="answer">No. The 4B model lost 9 points to the 8B, and neither 4-bit quantization nor a confidence cascade could be shown to lose less than 2 points.</p>
+          <p class="how">A non-inferiority study run like a clinical trial (ICH E9/E10) on 1,273 MedQA questions, with the margins committed before the test run.</p>
+          <ul class="chips"><li>Preregistered</li><li>Non-inferiority</li><li>Model selection</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/gondiam/right-sizing-noninferiority">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/bayes_rmse.png" alt="Error with 20 human labels. Humans only 0.110, Rogan-Gladen correction 0.120, Bayesian model 0.067." loading="lazy">
+        <div class="card-body">
+          <p class="repo">bayesian-judge-calibration</p>
+          <h3>How far do 20 human labels go?</h3>
+          <p class="answer">Further than on their own. Combined with the judge's labels, 20 human labels gave about 40% less error.</p>
+          <p class="how">A proof of concept on MT-Bench with a hierarchical Dawid-Skene model in PyMC. No LLM calls, about two minutes on a laptop CPU.</p>
+          <ul class="chips"><li>Bayesian</li><li>PyMC</li><li>Proof of concept</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/gondiam/bayesian-judge-calibration">Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="more">
+    <h2 id="more">More projects</h2>
+    <p class="section-lead">Earlier work, from a local RAG benchmark to classical ML and dashboards.</p>
+    <ul class="older">
+      <li><a href="https://github.com/gondiam/rag-vs-okf">RAG vs. Open Knowledge Format vs. both</a> <span>· three local pipelines (Ollama, ChromaDB) over a synthetic corpus with deliberate traps. RAG 5/6, OKF 4/6, both combined 6/6. Inspired by <a href="https://github.com/JoaquinRuiz/rag-vs-okf">Joaquín Ruiz's benchmark</a>, with my own corpus, questions and code.</span></li>
+      <li><a href="https://github.com/gondiam/Churn_prediction">Churn Customers Prediction</a> <span>· XGBoost on an imbalanced dataset with resampling, feature engineering and grid search</span></li>
+      <li><a href="https://github.com/gondiam/gondiam/blob/main/GDA_Explainable_AI_Graded_Hands_on_Exercise.ipynb">Breast Cancer Detection using Random Forest</a> <span>· a random forest explained with SHAP</span></li>
+      <li><a href="https://github.com/gondiam/gondiam/blob/main/Heart_Disease.ipynb">Personal Key Indicators of Heart Disease</a> <span>· an exploratory analysis of risk factors on a public Kaggle dataset</span></li>
+      <li><a href="https://github.com/gondiam/visualization_timeseries">ICU Transfers 2019-2021</a> <span>· an interactive time-series dashboard (highcharter) comparing more than 20 hospital bases in a region of Spain</span></li>
+      <li><a href="https://github.com/gondiam/gondiam/blob/main/bootcampdphi_def_GDA.py">DPhi Bootcamp, Gender Determination by Morphometry of Eyes</a> <span>· a TensorFlow/Keras image classifier with 92.45% accuracy, 37th of 91 in the competition</span></li>
+      <li><a href="https://github.com/gondiam/gondiam/blob/main/LSTM_loockback_1.ipynb">Ethereum Price Forecasting with an LSTM</a> <span>· a sequence-modeling exercise with RMSE 0.1 on the held-out period</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Gonzalo Díaz Amor · Open to remote roles in LLM evaluation and healthcare AI</footer>
+
+</body>
+</html>
